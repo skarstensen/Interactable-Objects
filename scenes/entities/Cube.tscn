@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://c12723g07a6pv"]
+
+[ext_resource type="Script" uid="uid://c53aj32af23ei" path="res://scripts/entities/interactable.gd" id="1_xxg5u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xxg5u"]
+stencil_flags = 2
+stencil_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cr6mf"]
+material = SubResource("StandardMaterial3D_xxg5u")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xxg5u"]
+
+[node name="Cube" type="Node3D" node_paths=PackedStringArray("mesh") groups=["Interactables"]]
+script = ExtResource("1_xxg5u")
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_cr6mf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_xxg5u")

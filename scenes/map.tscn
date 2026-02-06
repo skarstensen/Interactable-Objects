@@ -1,0 +1,115 @@
+[gd_scene load_steps=12 format=3 uid="uid://daxfes2ofoltk"]
+
+[ext_resource type="PackedScene" uid="uid://c12723g07a6pv" path="res://scenes/entities/Cube.tscn" id="1_4xfga"]
+[ext_resource type="Script" uid="uid://23skfwi38qpi" path="res://scripts/entities/talking_cube.gd" id="2_paxxb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hrmi8"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4xfga"]
+sky_material = SubResource("ProceduralSkyMaterial_hrmi8")
+
+[sub_resource type="Environment" id="Environment_paxxb"]
+background_mode = 2
+sky = SubResource("Sky_4xfga")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hrmi8"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrmi8"]
+albedo_color = Color(0.59717613, 0.59717613, 0.5971761, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hrmi8"]
+material = SubResource("StandardMaterial3D_hrmi8")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2klcf"]
+size = Vector3(1, 5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gldc4"]
+size = Vector3(20, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0cso3"]
+size = Vector3(10, 1, 1)
+
+[node name="Map" type="StaticBody3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_paxxb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_hrmi8")
+
+[node name="Greybox" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Greybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_hrmi8")
+skeleton = NodePath("../..")
+
+[node name="Wall" type="MeshInstance3D" parent="Greybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.5, 0)
+mesh = SubResource("BoxMesh_2klcf")
+
+[node name="Wall2" type="MeshInstance3D" parent="Greybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2.5, 0)
+mesh = SubResource("BoxMesh_2klcf")
+
+[node name="Wall3" type="MeshInstance3D" parent="Greybox"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2.5, 10.5)
+mesh = SubResource("BoxMesh_2klcf")
+
+[node name="Wall4" type="MeshInstance3D" parent="Greybox"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2.5, -10.5)
+mesh = SubResource("BoxMesh_2klcf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Greybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 10.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Greybox/StaticBody3D"]
+shape = SubResource("BoxShape3D_gldc4")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="Greybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -10.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Greybox/StaticBody3D5"]
+shape = SubResource("BoxShape3D_gldc4")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Greybox"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.5, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Greybox/StaticBody3D2"]
+shape = SubResource("BoxShape3D_gldc4")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Greybox"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.5, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Greybox/StaticBody3D3"]
+shape = SubResource("BoxShape3D_gldc4")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="Greybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Greybox/StaticBody3D4"]
+shape = SubResource("BoxShape3D_0cso3")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="Greybox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 9.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Greybox/StaticBody3D6"]
+shape = SubResource("BoxShape3D_0cso3")
+
+[node name="Cube" parent="." instance=ExtResource("1_4xfga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5323677, 0.8647065, -3.3800955)
+script = ExtResource("2_paxxb")
+
+[node name="Cube2" parent="." instance=ExtResource("1_4xfga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87415457, 0.8647065, -3.3800955)
